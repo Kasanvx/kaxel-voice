@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0d13" />
+    <meta
+      name="description"
+      content="Buat room suara dan ngobrol langsung dari browser bersama teman. Tanpa akun."
+    />
+    <title>Kaxel Voice — Lobi Suara</title>
+    <link rel="icon" href="./assets/icon.svg" />
+    <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./assets/peerjs.min.js"></script>
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand"><i data-i="logo"></i>Kaxel<span>Voice</span></div>
+        <div class="tools">
+          <button id="install" class="outline" aria-label="Pasang aplikasi">
+            <i data-i="download"></i><span>Pasang aplikasi</span>
+          </button>
+          <button id="settings" aria-label="Pengaturan" class="icon"><i data-i="settings"></i></button>
+        </div>
+      </div>
+    </header>
+    <noscript>Aktifkan JavaScript untuk membuka Kaxel Voice.</noscript>
+    <main>
+      <section id="lobby">
+        <div class="hero">
+          <div class="badge" id="network"><b></b><span>Online</span></div>
+          <h1>
+            Lobi Suara<svg class="spark" viewBox="0 0 32 32" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M10 9h3v6h3v3h5v3h-5v3h-3v6h-3v-6H7v-3H2v-3h5v-3h3zM23 1h3v5h5v3h-5v5h-3V9h-5V6h5z"
+              />
+            </svg>
+          </h1>
+          <p>Buat room atau gabung bareng temanmu.</p>
+        </div>
+        <form id="setup">
+          <div class="panel profile">
+            <h2><i data-i="user"></i>Profil kamu</h2>
+            <div class="identity">
+              <button type="button" id="avatar" aria-label="Ganti avatar">
+                <span></span><em><i data-i="edit"></i></em>
+              </button>
+              <label
+                >Nama tampilan<input
+                  id="nick"
+                  maxlength="24"
+                  placeholder="Masukkan nama"
+                  autocomplete="nickname"
+                  required
+              /></label>
+            </div>
+            <div class="microw">
+              <span class="miclabel"><i data-i="mic"></i>Mikrofon</span>
+              <button id="test" type="button">Tes mic</button>
+              <button
+                id="toggle"
+                class="switch"
+                type="button"
+                role="switch"
+                aria-label="Mikrofon saat masuk"
+                aria-checked="true"
+              ></button>
+            </div>
+            <div class="meter" aria-hidden="true" id="meter"></div>
+          </div>
+          <div class="panel room">
+            <div class="tabs">
+              <button type="button" id="create" aria-pressed="true">
+                <i data-i="plus"></i>Buat room
+              </button>
+              <button type="button" id="join" aria-pressed="false">
+                <i data-i="enter"></i>Gabung room
+              </button>
+            </div>
+            <div id="nameField">
+              <label for="roomName">Nama room</label>
+              <div class="inputwrap">
+                <i data-i="volume"></i
+                ><input
+                  id="roomName"
+                  maxlength="36"
+                  placeholder="Nama room"
+                  value="Mabar Malam"
+                  autocomplete="off"
+                /><button type="button" id="random" aria-label="Acak nama room" title="Acak nama room">
+                  <i data-i="shuffle"></i>
+                </button>
+              </div>
+            </div>
+            <div id="codeField" hidden>
+              <label for="code">Kode atau link room</label>
+              <div class="inputwrap">
+                <i data-i="link"></i
+                ><input
+                  id="code"
+                  maxlength="512"
+                  placeholder="Tempel undangan di sini"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </div>
+            </div>
+            <button id="go" class="primary">
+              <i data-i="headset"></i><span>Buat room</span><i data-i="arrow"></i>
+            </button>
+          </div>
+        </form>
+        <div id="waiting" class="panel" hidden>
+          <span class="spinner"></span><span id="progress" role="status"></span
+          ><button id="cancel" class="outline">Batal</button>
+        </div>
+        <p id="error" role="alert" hidden></p>
+        <footer>
+          <span><i data-i="shield"></i>Audio terenkripsi dengan WebRTC</span
+          ><button id="help"><i data-i="help"></i>Bantuan</button>
+        </footer>
+      </section>
+      <section id="live" hidden>
+        <div class="roomhead">
+          <div class="roomtitle">
+            <h1 id="title"></h1>
+            <div class="details">
+              <span class="badge"><b></b><span id="clock">00:00</span></span
+              ><span id="count"></span><span id="role"></span>
+            </div>
+          </div>
+          <button class="primary" id="invite"><i data-i="invite"></i>Undang</button>
+        </div>
+        <p id="notice" role="status" hidden></p>
+        <button class="outline" id="play" hidden>Ketuk untuk mengaktifkan suara</button>
+        <div id="tiles"></div>
+        <div class="dock">
+          <button id="mic" aria-label="Matikan mikrofon"></button>
+          <button id="sound" aria-label="Matikan speaker"></button>
+          <button id="camera" aria-label="Nyalakan kamera"><i data-i="camera"></i></button>
+          <button id="screen" aria-label="Bagikan layar"><i data-i="screen"></i></button>
+          <button id="chat" aria-label="Buka chat"><i data-i="chat"></i></button>
+          <button id="leave" aria-label="Keluar room"><i data-i="leave"></i></button>
+        </div>
+      </section>
+    </main>
+    <dialog id="modal">
+      <div class="dialoghead">
+        <h2 id="heading"></h2>
+        <button id="close" class="icon" aria-label="Tutup"><i data-i="x"></i></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <dialog id="messages">
+      <div class="dialoghead">
+        <h2>Chat room</h2>
+        <button class="icon" id="closeChat" aria-label="Tutup chat"><i data-i="x"></i></button>
+      </div>
+      <div id="history" aria-live="polite"></div>
+      <form id="send">
+        <input
+          maxlength="500"
+          id="message"
+          placeholder="Tulis pesan…"
+          aria-label="Pesan"
+          autocomplete="off"
+          required
+        /><button class="primary" aria-label="Kirim"><i data-i="send"></i></button>
+      </form>
+    </dialog>
+    <div id="toast" hidden role="status"></div>
+  </body>
+</html>
